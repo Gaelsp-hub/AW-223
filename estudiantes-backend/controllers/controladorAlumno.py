@@ -55,9 +55,9 @@ def actualizar():
         return jsonify({"Error": str(e)}), 500
 
 # Ruta para eliminar un alumno (Soft Delete)
-@controladorAlumnoBP.route('/eliminarAlumno', methods=['DELETE'])
-def borrar():
-    id = request.form.get('id', '').strip()
+@controladorAlumnoBP.route('/eliminarAlumno/<int:id>', methods=['DELETE'])
+def borrar(id):
+   
 
     try:
         softDeleteEstudiante(id)

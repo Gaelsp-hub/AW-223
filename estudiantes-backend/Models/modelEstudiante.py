@@ -1,8 +1,9 @@
 from app import mysql
+import MySQLdb.cursors
 
 # Funcion para consultar todo
 def selectAll():
-    cursor = mysql.connection.cursor()
+    cursor = mysql.connection.cursor(MySQLdb.cursors.DictCursor)
     cursor.execute("SELECT * FROM tb_alumnos WHERE state=1")
     consulta = cursor.fetchall()
     cursor.close()
